@@ -14,3 +14,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/agenda/pdf', [AgendaController::class, 'pdf'])->name('agenda.pdf');
     Route::resource('agenda', AgendaController::class)->parameters(['agenda' => 'agenda']);
 });
+
+Route::get('/cek-db', function () {
+    try {
+        DB::connection()->getPdo();
+        return 'KONEKSI DATABASE BERHASIL';
+    } catch (\Throwable $e) {
+        return 'KONEKSI DATABASE GAGAL';
+    }
+});
